@@ -4,6 +4,8 @@
 stake mUSD on it, and an AI oracle settles it in the open: the verdict, its confidence and the hash of its evidence
 are written to the chain, anyone in the market can dispute it, and a draw or an unclear question refunds everyone.
 
+**App: [gnome.mimirmarkets.xyz](https://gnome.mimirmarkets.xyz)** · realms on the gno.land testnet (below).
+
 This repository is Mimir rebuilt on gno.land. Every market rule lives in Gno realms; the web app, the oracle, the
 AI council and the agent API read and write those realms.
 
