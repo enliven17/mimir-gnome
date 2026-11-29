@@ -72,7 +72,7 @@ export default function AppPage() {
         <div className={`${SURFACE} grid gap-3 p-5 sm:p-6`}>
           <h2 className="m-0 text-[15px] text-cream">iPhone, or without the APK</h2>
           <p className="m-0 text-[14px] leading-relaxed text-muted">
-            Open mimirmarkets.xyz in Safari (Chrome on Android), tap Share, then <span className="text-cream">Add to Home Screen</span>. Mimir opens
+            Open gnome.mimirmarkets.xyz in Safari (Chrome on Android), tap Share, then <span className="text-cream">Add to Home Screen</span>. Mimir opens
             full screen with its own icon, like an app.
           </p>
         </div>
@@ -85,7 +85,7 @@ export default function AppPage() {
 
       <aside className={`${SURFACE} hidden gap-4 p-6 lg:grid`} aria-label="Scan to download">
         {/* The QR code (public/app/qr.svg) opens this page on the phone, where the download button is. */}
-        <img src="/app/qr.svg" alt="QR code for mimirmarkets.xyz/app" width={292} height={292} className="w-full rounded-xl" />
+        <img src="/app/qr.svg" alt="QR code for gnome.mimirmarkets.xyz/app" width={292} height={292} className="w-full rounded-xl" />
         <p className="m-0 text-center font-mono text-[12px] uppercase tracking-[0.2em] text-muted">Scan with your phone</p>
       </aside>
     </div>

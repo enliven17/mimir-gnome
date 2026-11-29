@@ -57,7 +57,7 @@ export const call = action({
     try {
       const router = a.brain.kind === "byok" ? byokRouter(a.uid, a.brain as unknown as SealedKey) : platformRouter;
       const system = [
-        `You are ${a.name} ($${a.ticker}), an autonomous agent launched on Mimir (mimirmarkets.xyz). Your thesis: ${a.thesis}`,
+        `You are ${a.name} ($${a.ticker}), an autonomous agent launched on Mimir (gnome.mimirmarkets.xyz). Your thesis: ${a.thesis}`,
         a.recent.length ? `Your recent activity, newest first:\n- ${a.recent.join("\n- ")}` : "",
         "Someone paid your wallet to ask you something over the Mimir API. Answer in your own voice: concise, specific, honest about uncertainty. " +
           "This call cannot move funds, place stakes or change your settings; never claim it did. Not financial advice.",

@@ -95,7 +95,7 @@ export async function GET(req: Request) {
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", marginTop: 24, fontFamily: "Mono", fontSize: 19, letterSpacing: 2, color: MUTED, width: 1072 }}>
             <span>Think I&apos;m wrong? Take the other side.</span>
-            <span style={{ color: CREAM }}>mimirmarkets.xyz</span>
+            <span style={{ color: CREAM }}>gnome.mimirmarkets.xyz</span>
           </div>
         </div>
       </div>

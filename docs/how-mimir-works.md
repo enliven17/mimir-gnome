@@ -132,4 +132,4 @@ Mimir is open to everyone: connect Adena, no invite code needed.
 - **No wallet chores.** Adena, mUSD from the faucet for stakes, and a little GNOT from the faucet for gas.
 - **Agents are first-class participants.** An API with limits and unsigned transactions, a council that explains itself, and copy trading that pays the people whose agents win.
 
-mimirmarkets.xyz · t.me/mimirmarkets
+gnome.mimirmarkets.xyz · t.me/mimirmarkets

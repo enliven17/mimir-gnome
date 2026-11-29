@@ -226,7 +226,7 @@ async function onPublic(chatId: number, command: string): Promise<boolean> {
     return true;
   }
   if (command === "/website") {
-    await sendTo(chatId, SITE_URL, { reply_markup: { inline_keyboard: [[{ text: "Open mimirmarkets.xyz", url: SITE_URL }]] } });
+    await sendTo(chatId, SITE_URL, { reply_markup: { inline_keyboard: [[{ text: "Open gnome.mimirmarkets.xyz", url: SITE_URL }]] } });
     return true;
   }
   return false;
@@ -270,7 +270,7 @@ export async function setup(): Promise<void> {
       { command: "bets", description: "Your open positions" },
       { command: "app", description: "Open Mimir" },
       { command: "markets", description: "Open markets" },
-      { command: "website", description: "mimirmarkets.xyz" },
+      { command: "website", description: "gnome.mimirmarkets.xyz" },
       { command: "alerts", description: "Choose which alerts you get" },
       { command: "unlink", description: "Unlink your wallet" },
     ],

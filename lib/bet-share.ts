@@ -3,7 +3,7 @@
  * (/api/og/bet) showing the market and the side taken. <ref> is "<kind>-<id>" (lib/chains/links.ts).
  * Nothing personal goes into the link or the card; the amount is only in the caption the user can edit.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mimirmarkets.xyz").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://gnome.mimirmarkets.xyz").replace(/\/$/, "");
 
 export type BetKind = "vs" | "pool";
 export type BetChain = "gno";

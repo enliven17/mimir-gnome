@@ -58,7 +58,7 @@ export async function GET(req: Request) {
         <div style={{ display: "flex", marginTop: 14, fontFamily: "Display", fontSize: 68, lineHeight: 1, color: RED }}>Open markets</div>
         <div style={{ display: "flex", flexDirection: "column", marginTop: 24, gap: 12 }}>
           {markets.length === 0 ? (
-            <div style={{ display: "flex", fontSize: 30, color: MUTED }}>Nothing open right now. Open the first one on mimirmarkets.xyz.</div>
+            <div style={{ display: "flex", fontSize: 30, color: MUTED }}>Nothing open right now. Open the first one on gnome.mimirmarkets.xyz.</div>
           ) : (
             markets.map((m) => (
               <div key={m.id} style={{ display: "flex", alignItems: "center", gap: 18, backgroundColor: PANEL, borderRadius: 14, padding: "16px 20px" }}>
@@ -74,7 +74,7 @@ export async function GET(req: Request) {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: "auto", fontFamily: "Mono", fontSize: 19, letterSpacing: 2, color: MUTED }}>
           <span>Don&apos;t argue. Settle.</span>
-          <span style={{ color: CREAM }}>mimirmarkets.xyz/arena</span>
+          <span style={{ color: CREAM }}>gnome.mimirmarkets.xyz/arena</span>
         </div>
       </div>
     ),

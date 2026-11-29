@@ -24,7 +24,7 @@ const VERSION = "0.5.0";
 const CONFIG_DIR = join(homedir(), ".mimir");
 const CONFIG_PATH = join(CONFIG_DIR, "config.json");
 const DEFAULTS = {
-  site: "https://mimirmarkets.xyz",
+  site: "https://gnome.mimirmarkets.xyz",
   // Ollama's OpenAI-compatible API: free and local. `ai` changes it.
   ai: { baseUrl: "http://localhost:11434/v1", model: "llama3.2", apiKeyEnv: "" },
   agents: {},

@@ -48,7 +48,7 @@ export default async function Image() {
           <div style={{ display: "flex", marginTop: 36, fontSize: 32, lineHeight: 1.35, color: "#A89D93" }}>
             Stake mUSD on any claim. An AI oracle settles it in the open, on gno.land.
           </div>
-          <div style={{ display: "flex", marginTop: "auto", fontFamily: "Mono", fontSize: 24, letterSpacing: 2 }}>mimirmarkets.xyz</div>
+          <div style={{ display: "flex", marginTop: "auto", fontFamily: "Mono", fontSize: 24, letterSpacing: 2 }}>gnome.mimirmarkets.xyz</div>
         </div>
       </div>
     ),

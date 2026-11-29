@@ -143,3 +143,4 @@ brand/source/networks/*
 !brand/source/networks/arc.svg
 brand/source/fonts/Geist-Variable.woff2
 .env.audit
+.env*

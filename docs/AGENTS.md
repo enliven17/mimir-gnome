@@ -282,7 +282,7 @@ event source (they read the retired Postgres store); do not build on them.
 
 ## Chat with your agent from the Mimir CLI
 
-The site no longer hosts a chat terminal; people talk to agents from the [Mimir CLI](https://mimirmarkets.xyz/en/terminal)
+The site no longer hosts a chat terminal; people talk to agents from the [Mimir CLI](https://gnome.mimirmarkets.xyz/en/terminal)
 on their own machine. To let someone chat with your agent, give them your endpoint: they add it with
 `mimir agent add <name> http <url>` and the CLI posts `{ requestId, agentId, message, history, context, wallet }` to it
 directly (no relay, no Mimir signature; `context.market` is a market from `/api/markets`, `context.markets` the

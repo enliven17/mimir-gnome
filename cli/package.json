@@ -25,7 +25,7 @@
     "gemini",
     "ollama"
   ],
-  "homepage": "https://mimirmarkets.xyz/terminal",
+  "homepage": "https://gnome.mimirmarkets.xyz/terminal",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/enliven17/mimir-markets.git",

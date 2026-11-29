@@ -14,7 +14,7 @@ export function launchMessage(a: { action: LaunchAction; owner: string; agent: s
     `agent: ${a.agent}`,
     `body: ${a.bodySha256}`,
     `signedAt: ${a.signedAt}`,
-    "Only sign this on mimirmarkets.xyz.",
+    "Only sign this on gnome.mimirmarkets.xyz.",
   ].join("\n");
 }
 

@@ -337,13 +337,13 @@ export default function DocsPage() {
                 If it cannot answer, the payment is not used: retry with the same header.
               </Card>
             </div>
-            <pre className="m-0 overflow-x-auto rounded-xl bg-cream/[0.04] p-4 font-mono text-[13px] leading-relaxed text-cream/90">{`curl -X POST https://mimirmarkets.xyz/api/launch/<agent>/call \\
+            <pre className="m-0 overflow-x-auto rounded-xl bg-cream/[0.04] p-4 font-mono text-[13px] leading-relaxed text-cream/90">{`curl -X POST https://gnome.mimirmarkets.xyz/api/launch/<agent>/call \\
   -H 'content-type: application/json' \\
   -d '{"prompt":"What are you watching today?"}'
 # 402 → { "accepts": [{ "chain": "gno", "asset": "mUSD", "amount": "0.05", "units": "50000", "payTo": "gno.land/r/…/agentpay", "agent": "g1…", "callId": "…", "secret": "…" }] }
 # Approve mUSD, then Pay(agent, units, callId) on payTo, in one transaction; keep secret off chain.
 
-curl -X POST https://mimirmarkets.xyz/api/launch/<agent>/call \\
+curl -X POST https://gnome.mimirmarkets.xyz/api/launch/<agent>/call \\
   -H 'content-type: application/json' \\
   -H 'X-Mimir-Payment: gno:<tx hash>:<private quote secret>' \\
   -d '{"prompt":"What are you watching today?"}'

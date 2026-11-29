@@ -99,7 +99,7 @@ function Card({ c, horn }: { c: CardModel; horn: string }) {
             {line}
           </span>
         ))}
-        <span style={{ marginTop: 10, color: CREAM }}>mimirmarkets.xyz</span>
+        <span style={{ marginTop: 10, color: CREAM }}>gnome.mimirmarkets.xyz</span>
       </div>
     </div>
   );

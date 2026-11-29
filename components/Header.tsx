@@ -101,8 +101,9 @@ export default function Header() {
   return (
     <header ref={shellRef} className="nav-shell" data-home={isHome || undefined}>
       <nav aria-label={t("main")} className="nav-bar">
-        <Link href="/" aria-label={t("home")} className="nav-stagger justify-self-start rounded-xs">
+        <Link href="/" aria-label={t("home")} className="nav-stagger inline-flex items-center gap-2 justify-self-start rounded-xs">
           <Wordmark />
+          <span className="nav-badge" aria-hidden="true">gno.land</span>
         </Link>
 
         <ul className="hidden items-center gap-[calc(24px-var(--nav-p)*6px)] lg:flex">
