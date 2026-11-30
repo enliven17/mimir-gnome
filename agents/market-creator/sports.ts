@@ -44,8 +44,9 @@ export interface SportsGame {
   startMs: number;
 }
 
+// ESPN files a game under its US Eastern date: an evening game (00:00Z+) is on the previous day's scoreboard.
 function yyyymmdd(ms: number): string {
-  return new Date(ms).toISOString().slice(0, 10).replace(/-/g, "");
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(ms).replace(/-/g, "");
 }
 
 export function gameResolutionUrl(g: SportsGame): string {

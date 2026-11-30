@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 import { clampBytes, draftProblem, scoreDraft, toDeadline, type DraftClaim } from "../../agents/market-creator/draft";
 import { cryptoDraft, skewedThreshold, thresholdProblem } from "../../agents/market-creator/crypto";
-import { parseScoreboard, sportsDraft, SPORTS_LEAGUES } from "../../agents/market-creator/sports";
+import { gameResolutionUrl, parseScoreboard, sportsDraft, SPORTS_LEAGUES } from "../../agents/market-creator/sports";
 import { draftStockClaims, nextSessionClose } from "../../agents/market-creator/stocks";
 import { filterDuplicates, normalizeSourceKey, signatureOf } from "../../agents/market-creator/dedupe";
 import { summarizeInventory } from "../../agents/market-creator/inventory";
@@ -203,4 +203,11 @@ test("inventory and dedupe count only the house's own joinable claims and list o
   assert.equal(inv.joinable, 1);
   assert.deepEqual(inv.signatures.map((s) => s.label), ["#1"]);
   assert.deepEqual(inv.expiredEmpty, [3n]);
+});
+
+test("an evening game's resolution URL uses ESPN's US Eastern date", () => {
+  const league = SPORTS_LEAGUES[0];
+  const evening = { id: "401910061", league, home: "A", away: "B", startMs: Date.parse("2026-12-01T00:00Z") };
+  assert.match(gameResolutionUrl(evening), /dates=20261130&event=401910061$/);
+  assert.match(gameResolutionUrl({ ...evening, startMs: Date.parse("2026-12-01T20:00Z") }), /dates=20261201&/);
 });

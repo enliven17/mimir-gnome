@@ -457,7 +457,8 @@ async function callGeminiModel(apiKey: string, model: string, prompt: string, o:
   const isGemma = model.toLowerCase().startsWith("gemma");
   const generationConfig: Record<string, unknown> = { temperature: o.temperature, maxOutputTokens: o.maxTokens };
   // 2.5+ "thinks" into the output budget by default; off so short JSON is not empty.
-  if (!isGemma) generationConfig.thinkingConfig = { thinkingBudget: 0 };
+  // Gemini 3+ rejects thinkingBudget 0 (400 INVALID_ARGUMENT); "low" is the lowest level every 3.x flash accepts.
+  if (!isGemma) generationConfig.thinkingConfig = /^gemini-2\./i.test(model) ? { thinkingBudget: 0 } : { thinkingLevel: "low" };
   let text = prompt;
   if (o.jsonOnly) {
     if (isGemma) text = `${prompt}\n\nReturn valid JSON only, with no markdown and no code fences.`;

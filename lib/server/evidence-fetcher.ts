@@ -356,6 +356,7 @@ async function fetchCoinGeckoSnapshot(
 async function fetchEspnSnapshot(
   url: URL,
   opts: FetchEvidenceOptions,
+  retried = false,
 ): Promise<EvidenceSnapshot | null> {
   const timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_MS;
 
@@ -386,7 +387,15 @@ async function fetchEspnSnapshot(
   // snapshot to the one game the claim is about.
   const eventId = url.searchParams.get("event");
   const events = eventId ? allEvents.filter((e: any) => String(e?.id) === eventId) : allEvents;
-  if (events.length === 0) return null;
+  if (events.length === 0) {
+    // Older house markets dated the scoreboard in UTC; ESPN files evening games under the previous (Eastern) day.
+    const dates = url.searchParams.get("dates");
+    if (!eventId || retried || !dates || !/^\d{8}$/.test(dates)) return null;
+    const prev = new Date(Date.UTC(+dates.slice(0, 4), +dates.slice(4, 6) - 1, +dates.slice(6, 8)) - 86_400_000);
+    const earlier = new URL(url);
+    earlier.searchParams.set("dates", prev.toISOString().slice(0, 10).replace(/-/g, ""));
+    return fetchEspnSnapshot(earlier, opts, true);
+  }
   const league = String(payload.leagues?.[0]?.name ?? "ESPN");
 
   const fetchedAt = new Date().toISOString();
