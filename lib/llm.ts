@@ -392,6 +392,13 @@ export async function callLLM(prompt: string, opts: CallLLMOptions = {}): Promis
 
 /** callLLM, plus the provider and model that actually answered. */
 export async function callLLMWithMeta(prompt: string, opts: CallLLMOptions = {}): Promise<LLMResult> {
+  // Local only, never a default: LLM_PROVIDER=claude-cli answers through the signed-in Claude Code CLI on this machine.
+  if (process.env.LLM_PROVIDER?.toLowerCase() === "claude-cli") {
+    const model = process.env.CLAUDE_CLI_MODEL?.trim() || "sonnet";
+    const text = await callClaudeCli(opts.jsonOnly ? `${prompt}\n\nReply with the JSON object only.` : prompt, model);
+    lastCall = { provider: "anthropic", model: `claude-cli/${model}` };
+    return { text, provider: "anthropic", model: `claude-cli/${model}` };
+  }
   const settlement = opts.settlement === true;
   const o: CallOpts = {
     maxTokens: opts.maxTokens ?? 1024,
@@ -433,6 +440,41 @@ export async function callLLMWithMeta(prompt: string, opts: CallLLMOptions = {})
     }
   }
   throw lastError instanceof Error ? lastError : new Error("All configured LLM providers failed");
+}
+
+// ── Claude Code CLI (local) ───────────────────────────────────────────────────
+/**
+ * `claude -p` with no tools, no user/project settings or hooks, no MCP and no saved session, run outside the repo so
+ * no CLAUDE.md is loaded: a bare model call on the account this machine is signed in to. The prompt goes on stdin
+ * (no argv length limit, nothing for a shell to interpret).
+ */
+async function callClaudeCli(prompt: string, model: string): Promise<string> {
+  const { spawn } = await import("node:child_process");
+  const { tmpdir } = await import("node:os");
+  const args = ["-p", "--model", model, "--tools", "", "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence"];
+  return new Promise((resolve, reject) => {
+    // Windows installs `claude` as a .cmd shim, which only a shell can start; the args are fixed, the prompt is stdin.
+    const child = spawn(process.platform === "win32" ? `claude ${args.map((a) => (a ? a : '""')).join(" ")}` : "claude", process.platform === "win32" ? [] : args, {
+      cwd: tmpdir(),
+      shell: process.platform === "win32",
+      stdio: ["pipe", "pipe", "pipe"],
+    });
+    let out = "";
+    let err = "";
+    const timer = setTimeout(() => {
+      child.kill();
+      reject(new Error("claude CLI timed out"));
+    }, 180_000);
+    child.stdout.on("data", (d) => (out += d));
+    child.stderr.on("data", (d) => (err += d));
+    child.on("error", (e) => (clearTimeout(timer), reject(new Error(`claude CLI not available: ${e.message}`))));
+    child.on("close", (code) => {
+      clearTimeout(timer);
+      if (code === 0 && out.trim()) resolve(out.trim());
+      else reject(new Error(`claude CLI exited ${code}: ${(err || out).trim().slice(0, 200)}`));
+    });
+    child.stdin.end(prompt);
+  });
 }
 
 // ── Gemini ────────────────────────────────────────────────────────────────────

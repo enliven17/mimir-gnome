@@ -16,7 +16,8 @@
     "start:web": "next start -p $PORT",
     "test:smoke": "node scripts/run-node-tests.mjs",
     "audit-agent": "node --import tsx agents/audit/run.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "oracle": "tsx --env-file=.env.local scripts/oracle-chat.ts"
   },
   "dependencies": {
     "@adena-wallet/sdk": "^0.1.3",
