@@ -99,6 +99,9 @@ export const isMarketChainId = (v: unknown): v is MarketChainId => v === "gno";
 
 export const marketChain = (id: MarketChainId = "gno"): MarketChain => MARKET_CHAINS.chains[id];
 
+/** The stake token's symbol, for UI copy. */
+export const STAKE_TOKEN = "mUSD";
+
 /** Every row is on gno.land. */
 export const chainOfRow = (_row: { chain?: string | null }): MarketChainId => "gno";
 

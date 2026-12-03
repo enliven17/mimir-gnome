@@ -36,6 +36,8 @@ import type * as launchMarkets from "../launchMarkets.js";
 import type * as launchMarketsDb from "../launchMarketsDb.js";
 import type * as marketDeployment from "../marketDeployment.js";
 import type * as marketDeploymentGuard from "../marketDeploymentGuard.js";
+import type * as trader from "../trader.js";
+import type * as traderDb from "../traderDb.js";
 
 import type {
   ApiFromModules,
@@ -72,6 +74,8 @@ declare const fullApi: ApiFromModules<{
   launchMarketsDb: typeof launchMarketsDb;
   marketDeployment: typeof marketDeployment;
   marketDeploymentGuard: typeof marketDeploymentGuard;
+  trader: typeof trader;
+  traderDb: typeof traderDb;
 }>;
 
 /**

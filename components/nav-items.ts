@@ -46,6 +46,8 @@ export const NAV_MORE_GROUPS: readonly NavGroup[] = [
     key: "explore",
     items: [
       { href: "/baskets", key: "strategies", matchNested: true, also: ["/copy"] },
+      // The News Trader: an AI agent trading the pools from its own gno.land account.
+      { href: "/trader", key: "trader" },
       { href: "/stats", key: "stats" },
     ],
   },

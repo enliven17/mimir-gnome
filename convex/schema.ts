@@ -155,6 +155,34 @@ export default defineSchema({
   }).index("by_market", ["chain", "kind", "marketId"]),
 
   /** Council persona decisions on markets (convex/arcCouncil.ts); `until` (ms) is when the persona may look again. */
+  /** The News Trader's decisions (convex/trader.ts): every market it looked at, skips included. */
+  traderDecisions: defineTable({
+    chain,
+    kind,
+    marketId: v.number(),
+    question: v.string(),
+    at: v.number(),
+    /** skip | stake (sent) | propose (waiting for approval) | approving | approved (sent after approval) | rejected | failed */
+    action: v.string(),
+    probabilityA: v.optional(v.number()),
+    confidence: v.optional(v.number()),
+    impliedA: v.optional(v.number()),
+    edge: v.optional(v.number()),
+    side: v.optional(v.number()),
+    stakeUsd: v.optional(v.number()),
+    expectedProfitUsd: v.optional(v.number()),
+    reason: v.string(),
+    rationale: v.optional(v.string()),
+    headlines: v.array(v.object({ title: v.string(), source: v.string(), url: v.string(), publishedAt: v.number(), driver: v.boolean() })),
+    model: v.optional(v.string()),
+    /** The council's folded read on the market when it decided (lib/council-signal.ts). */
+    council: v.optional(v.object({ probabilityA: v.number(), voices: v.number() })),
+    txHash: v.optional(v.string()),
+  })
+    .index("by_market", ["chain", "kind", "marketId", "at"])
+    .index("by_at", ["at"])
+    .index("by_action", ["action", "at"]),
+
   arcCouncilDecisions: defineTable({
     slug: v.string(),
     chain,

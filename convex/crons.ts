@@ -22,4 +22,7 @@ crons.interval("arc watchdog", { minutes: 10 }, internal.arcWatch.tick, {});
 crons.interval("launch arc", { minutes: 5 }, internal.launchArc.tick, {});
 // Agents opening their own markets when their owner allows it (convex/launchMarketsDb.ts); a no-op until LAUNCH_AGENTS=1.
 crons.interval("launch agent markets", { hours: 1 }, internal.launchMarketsDb.createAll, {});
+// The News Trader: reads headlines and trades open pools from its own gno.land account (convex/trader.ts); a no-op
+// until TRADER_MNEMONIC is set.
+crons.interval("news trader", { minutes: 30 }, internal.trader.tick, {});
 export default crons;

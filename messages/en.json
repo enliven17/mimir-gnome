@@ -1500,6 +1500,10 @@
         "label": "Wallet",
         "hint": "Your wallet and its mUSD on gno.land"
       },
+      "trader": {
+        "label": "News Trader",
+        "hint": "An AI agent trading the pools on the news"
+      },
       "stats": {
         "label": "Stats",
         "hint": "Markets, volume and how the oracle decided"
