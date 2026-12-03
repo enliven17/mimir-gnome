@@ -41,5 +41,4 @@ artifacts
 *.mp4
 !public/telegram/*.mp4
 *.apk
-!public/app/mimir.apk
 /gno
