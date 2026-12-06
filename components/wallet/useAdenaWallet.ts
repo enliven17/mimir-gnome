@@ -64,16 +64,29 @@ function load() {
   } catch {
     /* storage blocked */
   }
+  let attached = false;
   const start = () => {
-    account = { ...account, installed: Boolean(adena()) };
-    listeners.forEach((l) => l());
-    if (!adena()) return;
+    if (attached) return;
+    const found = Boolean(adena());
+    if (found !== account.installed) {
+      account = { ...account, installed: found };
+      listeners.forEach((l) => l());
+    }
+    if (!found) return;
+    attached = true;
     onAdenaChange(() => void refresh());
     void refresh();
   };
-  // Adena injects at document start; a late injection still gets a second look once the page has loaded.
-  if (adena() || document.readyState === "complete") start();
-  else window.addEventListener("load", start, { once: true });
+  // Adena injects via an extension content script, which can arrive after hydration or window.load.
+  start();
+  if (!attached) {
+    if (document.readyState !== "complete") window.addEventListener("load", start, { once: true });
+    let tries = 0;
+    const id = window.setInterval(() => {
+      start();
+      if (attached || ++tries >= 20) window.clearInterval(id);
+    }, 150);
+  }
 }
 
 /** The live Adena account, shared by every component. */

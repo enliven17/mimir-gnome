@@ -11,8 +11,6 @@ import WalletSheetProvider from "@/components/wallet/WalletSheetProvider";
 import MobileTabBar from "@/components/app/MobileTabBar";
 import ConsentNotice from "@/components/legal/ConsentNotice";
 import RouteProgress from "@/components/app/RouteProgress";
-import ArcLaunchModal from "@/components/arc/ArcLaunchModal";
-import ProductNotice from "@/components/app/ProductNotice";
 import ConvexClientProvider from "@/components/arc/arena/ConvexClientProvider";
 import SkipToContentLink from "@/components/SkipToContentLink";
 import { SITE_URL } from "@/lib/site";
@@ -73,8 +71,6 @@ export default async function LocaleLayout({ children, params }: Props) {
           </PageFrame>
         </main>
         <Footer />
-        <ProductNotice />
-        <ArcLaunchModal />
         <MobileTabBar />
         <ConsentNotice />
         <RouteProgress />
