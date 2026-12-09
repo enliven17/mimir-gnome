@@ -217,7 +217,8 @@ export default defineSchema({
   }).index("by_market", ["chain", "kind", "marketId"]),
 
   /** One row per indexer (name "gno"): the last block whose events are applied. */
-  arcCursor: defineTable({ name: v.string(), block: v.number() }).index("by_name", ["name"]),
+  // fp: hash of the last applied market list (convex/arcSync.ts skips the DB when the chain did not change)
+  arcCursor: defineTable({ name: v.string(), block: v.number(), fp: v.optional(v.string()) }).index("by_name", ["name"]),
 
   discoveryFollows: defineTable({ owner: v.string(), target: v.string(), at: v.number() }).index("by_owner", ["owner"]).index("by_owner_target", ["owner", "target"]),
   discoverySignals: defineTable({ marketChain: chain, marketKind: kind, marketId: v.number(), category: v.string(), slug: v.optional(v.string()),

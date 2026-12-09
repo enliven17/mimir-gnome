@@ -28,7 +28,8 @@ export const cursor = internalQuery({
   handler: async (ctx, { name }) =>
     {
     await assertMarketDeployment(ctx);
-    return (await ctx.db.query("arcCursor").withIndex("by_name", (q) => q.eq("name", name ?? "gno")).unique())?.block ?? null;
+    const c = await ctx.db.query("arcCursor").withIndex("by_name", (q) => q.eq("name", name ?? "gno")).unique();
+    return { block: c?.block ?? null, fp: c?.fp ?? null };
   },
 });
 
@@ -60,8 +61,9 @@ export const apply = internalMutation({
     markets: v.array(schema.tables.arcMarkets.validator),
     positions: v.array(schema.tables.arcPositions.validator),
     events: v.array(schema.tables.arcEvents.validator),
+    fp: v.optional(v.string()),
   },
-  handler: async (ctx, { name, block, markets, positions, events }) => {
+  handler: async (ctx, { name, block, markets, positions, events, fp }) => {
     await assertMarketDeployment(ctx);
     // What changed, for Telegram (arcSync posts these to /api/telegram/arc-events).
     const changes: Array<{ type: "new" | "proposed" | "resolved" | "cancelled"; chain: Chain; kind: "vs" | "pool"; marketId: number }> = [];
@@ -104,8 +106,8 @@ export const apply = internalMutation({
       }
     }
     const c = await ctx.db.query("arcCursor").withIndex("by_name", (q) => q.eq("name", name)).unique();
-    if (!c) await ctx.db.insert("arcCursor", { name, block });
-    else if (block > c.block) await ctx.db.patch(c._id, { block });
+    if (!c) await ctx.db.insert("arcCursor", { name, block, ...(fp ? { fp } : {}) });
+    else if (block > c.block || (fp && fp !== c.fp)) await ctx.db.patch(c._id, { block: Math.max(block, c.block), ...(fp ? { fp } : {}) });
     return changes;
   },
 });

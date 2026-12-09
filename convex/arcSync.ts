@@ -61,7 +61,7 @@ export const sync = internalAction({
 
     // 1. New blocks' events.
     const head = await latestBlockHeight(cfg);
-    const cursor = await ctx.runQuery(internal.arc.cursor, { name: "gno" });
+    const { block: cursor, fp: lastFp } = await ctx.runQuery(internal.arc.cursor, { name: "gno" });
     const from = cursor === null ? Math.min(envInt("GNO_INDEX_FROM_BLOCK", head), head) : cursor + 1;
     const to = Math.min(head, from + envInt("GNO_INDEX_MAX_BLOCKS", 60) - 1);
     const blocks = to >= from ? await readBlocks(from, to, cfg) : [];
@@ -77,6 +77,14 @@ export const sync = internalAction({
       if (!missingRealm(err)) throw err;
       // The realms are not on chain yet: nothing to index, keep up with the head.
       await ctx.runMutation(internal.arc.apply, { name: "gno", block, markets: [], positions: [], events: [] });
+      return;
+    }
+    // Every market is re-read each 30 s: when nothing moved on chain (same list, no events), skip the reads and
+    // writes below and only advance the cursor. They were nearly all of the free-plan database bandwidth.
+    const json = JSON.stringify([all.vs, all.pool], (k, v) => (k === "updatedBlock" ? undefined : v));
+    const fp = btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(json)))));
+    if (fp === lastFp && !events.length) {
+      if (block > (cursor ?? -1)) await ctx.runMutation(internal.arc.apply, { name: "gno", block, markets: [], positions: [], events: [] });
       return;
     }
     const known = new Map((await ctx.runQuery(internal.arc.indexState, {})).map((m) => [`${m.kind}:${m.marketId}`, m]));
@@ -104,7 +112,7 @@ export const sync = internalAction({
       } else markets.push(m);
     }
 
-    const changes = await ctx.runMutation(internal.arc.apply, { name: "gno", block, markets, positions, events });
+    const changes = await ctx.runMutation(internal.arc.apply, { name: "gno", block, markets, positions, events, fp });
     await notifyTelegram(ctx, changes);
     await triageNew(ctx, changes);
   },
